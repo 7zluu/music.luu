@@ -197,6 +197,8 @@ Features = {
         ShowOpenButton = true,
         ToggleUIKey = "None",
         ToggleStealthKey = "None",
+        ShowBarOverlay = true,
+        NotificationDuration = 3,
     },
     techSettings = {
         SelectedMove = 1, MaxDistance = 25, CameraLockDuration = 0.15,
@@ -220,6 +222,23 @@ Features = {
         XMoveStrength = 20,
     }
 }
+
+-- ====================== BAR SETTINGS ======================
+B = {
+    Width = 160, Height = 20, Spacing = 8, Corner = 6,
+    PosX = 0.5, PosY = 0.85, ShowNumbers = true, ShowBars = true,
+    FillDirection = "Right",
+    DashColor = Color3.fromRGB(0,255,0),
+    DashNumberColor = Color3.fromRGB(255,255,255),
+    DashBGColor = Color3.fromRGB(0,0,0),
+    SideColor = Color3.fromRGB(255,200,0),
+    SideNumberColor = Color3.fromRGB(255,255,255),
+    SideBGColor = Color3.fromRGB(0,0,0),
+    EvasiveColor = Color3.fromRGB(255,80,80),
+    EvasiveNumberColor = Color3.fromRGB(255,255,255),
+    EvasiveBGColor = Color3.fromRGB(0,0,0),
+}
+barWidgets = {}
 
 -- ====================== STEALTH SYSTEM ======================
 local stealthActive = false
@@ -2921,7 +2940,6 @@ else
     local SAME_ENEMY_COOLDOWN = 1.2
 
     function getClosestEnemy()
-        -- Same as getClosestTarget but for enemies
         local character = LocalPlayer.Character
         if not character then return nil end
         local root = character:FindFirstChild("HumanoidRootPart")
@@ -2944,7 +2962,6 @@ else
     end
 
     function getNearestCounterUser(range)
-        -- Simplified version - returns nearest enemy within range
         local char = LocalPlayer.Character
         if not char then return nil end
         local root = char:FindFirstChild("HumanoidRootPart")
